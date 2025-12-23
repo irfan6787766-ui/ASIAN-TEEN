@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exclusive Video</title>
+
+<!-- FACEBOOK OPEN GRAPH PREVIEW -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exclusive Video 🔥">
+<meta property="og:description" content="Click to watch the full video">
+<meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifKNtJ9Mh_bA_P-ukls_e31N3BOCo-vNWTlhdnn6Xvy9N13jlKUAkZtmskELoeqeZSNhDt2pJk8-4ADx5OVFLDkVmyiso5f7jltA0MlwZ1HGTqaol5CYmU41GZriA3cBUgVWCjl-gONTqkqL89s0ibvlOOIIUB-9OxCiSwapSNxZTZoBQ4NYfE3HD64RPo/s1200/IMG_20251224_024818.jpg">
+
+<style>
+body{margin:0;background:#000;font-family:Arial,sans-serif}
+.container{max-width:720px;margin:auto}
+video{width:100%;background:#000}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.94);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.play-btn{
+  background:#ff6a00;
+  color:#fff;
+  padding:18px 34px;
+  font-size:18px;
+  font-weight:bold;
+  border-radius:14px;
+  text-decoration:none;
+  box-shadow:0 0 30px rgba(255,106,0,.7);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <video id="video" controls playsinline muted
+    poster="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifKNtJ9Mh_bA_P-ukls_e31N3BOCo-vNWTlhdnn6Xvy9N13jlKUAkZtmskELoeqeZSNhDt2pJk8-4ADx5OVFLDkVmyiso5f7jltA0MlwZ1HGTqaol5CYmU41GZriA3cBUgVWCjl-gONTqkqL89s0ibvlOOIIUB-9OxCiSwapSNxZTZoBQ4NYfE3HD64RPo/s1200/IMG_20251224_024818.jpg">
+    <source src="https://res.cloudinary.com/dtvtvfnq9/video/upload/MOV_17665173842637445_s6aisc.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+<!-- AD #1 : SMARTLINK BEFORE PLAY -->
+<div class="overlay" id="overlay">
+  <a href="https://departharpglove.com/b7tuc3gc?key=5a5f875b9cf2f34a524f304cf3969115"
+     target="_blank"
+     class="play-btn"
+     id="playBtn">
+     ▶ Watch Video
+  </a>
+</div>
+
+<script>
+const video = document.getElementById("video");
+const overlay = document.getElementById("overlay");
+const btn = document.getElementById("playBtn");
+
+let unlocked = false;
+let popunderLoaded = false;
+
+// AD #1 - before play (smartlink)
+btn.onclick = () => {
+  unlocked = true;
+  setTimeout(() => {
+    overlay.style.display = "none";
+    video.muted = false;
+    video.play();
+  }, 1200);
+};
+
+// Block play without ad click
+video.onplay = () => {
+  if (!unlocked) {
+    video.pause();
+    overlay.style.display = "flex";
+  }
+};
+
+// AD #2 - POPUNDER after 60 seconds
+video.ontimeupdate = () => {
+  if (video.currentTime >= 60 && !popunderLoaded) {
+    popunderLoaded = true;
+
+    const s = document.createElement("script");
+    s.src = "https://departharpglove.com/a0/7b/c7/a07bc7add132c48b7af497125bc45990.js";
+    s.async = true;
+    document.body.appendChild(s);
+  }
+};
+</script>
+
+</body>
+</html>
